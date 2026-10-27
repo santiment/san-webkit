@@ -112,7 +112,7 @@
         {:else if type === 'title'}
           <h4
             class={cn(
-              'mb-2.5 px-2 text-xs font-semibold text-waterloo sm:px-3 sm:text-sm sm:font-normal',
+              'mb-2.5 px-2 t-caption-1-medium text-waterloo sm:px-3 sm:t-body-3-regular',
               i !== 0 && 'mt-3 sm:mt-4',
             )}
           >

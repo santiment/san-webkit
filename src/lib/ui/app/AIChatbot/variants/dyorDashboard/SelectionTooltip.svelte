@@ -139,7 +139,7 @@
 
   {#snippet content()}
     <Button
-      class="w-full rounded-full border border-porcelain bg-white px-2.5 py-1.5 text-sm shadow-sm transition-opacity select-none hover:border-green-hover"
+      class="w-full rounded-full border border-porcelain bg-white px-2.5 py-1.5 t-body-3-regular shadow-sm transition-opacity select-none hover:border-green-hover"
       onclick={clickTooltip}
     >
       🤖 Ask&nbsp;AI

@@ -65,7 +65,7 @@
     <div class="max-w-[406px] shrink-0 md:max-w-full md:min-w-full">
       <Section
         {title}
-        class={cn('text-base text-nowrap', className)}
+        class={cn('t-body-2-regular text-nowrap', className)}
         titleClass="mb-8"
         {bottomLabel}
         {bottomAction}

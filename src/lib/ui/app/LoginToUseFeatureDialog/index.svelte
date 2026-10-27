@@ -27,10 +27,10 @@
   <section class="p-12 text-center">
     <Button class="absolute top-5 right-6" size="lg" icon="close" onclick={close}></Button>
 
-    <h3 class="mb-6 text-2xl font-medium">Log in to use this feature!</h3>
+    <h3 class="mb-6 t-h4-medium">Log in to use this feature!</h3>
 
     <section class="mx-auto max-w-md">
-      <p class="mb-8 text-base text-waterloo">
+      <p class="mb-8 t-body-2-regular text-waterloo">
         Log in to access more Sanbase features including real-time metrics, market alerts,
         personalized watchlists and other information on 1500+ cryptocurrencies
       </p>

@@ -63,13 +63,13 @@
     class={cn(
       'fixed right-0 bottom-5 left-5 z-101 max-w-[450px] pt-5 pr-[43px] pb-5 pl-[110px]',
       'rounded-lg border bg-white shadow-modal dark:bg-athens',
-      'md:bottom-0 md:left-0 md:max-w-full md:rounded-t-[10px] md:rounded-b-none md:px-5 md:py-6 md:text-center md:text-base',
+      'md:bottom-0 md:left-0 md:max-w-full md:rounded-t-[10px] md:rounded-b-none md:px-5 md:py-6 md:text-center md:t-body-2-regular',
       className,
     )}
     {style}
   >
     <Svg illus id="cookies" class="absolute left-6 inline-block md:static" w={64} />
-    <h2 class="mb-2 text-base font-medium md:mb-4 md:text-[20px] md:leading-[30px]">
+    <h2 class="mb-2 t-body-2-medium md:mb-4 md:t-h5-medium">
       We are using cookies to improve your experience!
     </h2>
     <p class="mb-6 text-waterloo">

@@ -11,5 +11,5 @@
 </script>
 
 <PricingSection>
-  <div class="border border-red px-5 py-20 text-xl">The child</div>
+  <div class="border border-red px-5 py-20 t-h4-regular">The child</div>
 </PricingSection>

@@ -49,12 +49,15 @@
 
 <main class="p-10 px-40">
   {#each Object.entries(ColorVars) as [group, colors]}
-    <h2 class="mb-2 text-3xl">{group}</h2>
+    <h2 class="mb-2 t-h3-regular">{group}</h2>
 
-    <div class="mb-10 flex flex-wrap gap-4 text-xs">
+    <div class="mb-10 flex flex-wrap gap-4 t-caption-1-regular">
       {#each colors as color}
         <div class="color column gap-1 text-mono">
-          <div class="h-[100px] w-[160px] rounded-sm border" style="background:var(--{color})"></div>
+          <div
+            class="h-[100px] w-[160px] rounded-sm border"
+            style="background:var(--{color})"
+          ></div>
           <div>
             var(--{color})
           </div>

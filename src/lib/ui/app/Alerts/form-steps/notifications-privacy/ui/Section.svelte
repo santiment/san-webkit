@@ -13,7 +13,7 @@
 </script>
 
 <section class={cn('overflow-clip rounded-sm border', className)}>
-  <h4 class="bg-athens px-4 py-2 text-xs font-medium text-waterloo">{title}</h4>
+  <h4 class="bg-athens px-4 py-2 t-caption-1-medium text-waterloo">{title}</h4>
 
   {@render children()}
 </section>

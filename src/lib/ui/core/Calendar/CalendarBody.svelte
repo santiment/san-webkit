@@ -18,7 +18,7 @@
 </script>
 
 <div
-  class="month flex space-y-0 space-x-4 px-3 pt-4 pb-3 sm:flex-col sm:space-y-4 sm:px-5 sm:pt-6 sm:pb-0 sm:text-base"
+  class="month flex space-y-0 space-x-4 px-3 pt-4 pb-3 sm:flex-col sm:space-y-4 sm:px-5 sm:pt-6 sm:pb-0 sm:t-body-2-regular"
 >
   {#each months as month}
     <Base.Grid class="w-full border-collapse space-y-1 select-none">
@@ -26,7 +26,7 @@
         <Base.GridRow class="mb-1 flex justify-between">
           {#each weekdays as day}
             <Base.HeadCell
-              class="w-8 rounded-md text-xs font-normal text-waterloo uppercase sm:text-sm"
+              class="w-8 rounded-md t-caption-1-regular text-waterloo uppercase sm:t-body-3-regular"
             >
               {day.slice(0, 2)}
             </Base.HeadCell>

@@ -68,14 +68,16 @@
   {/if}
 
   <div>
-    <span class="text-base font-medium text-rhino">
+    <span class="t-body-2-medium text-rhino">
       {title}
     </span>
 
     <p class="mt-1 text-fiord">{desc}</p>
 
     {#if note}
-      <span class="mt-1 inline-block rounded-sm bg-orange-light-1 px-2 py-1 text-xs text-orange">
+      <span
+        class="mt-1 inline-block rounded-sm bg-orange-light-1 px-2 py-1 t-caption-1-regular text-orange"
+      >
         {note}
       </span>
     {/if}

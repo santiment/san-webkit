@@ -97,7 +97,9 @@
       }}
 
       <section class="mx-auto w-56 py-3 text-center select-none">
-        <div class="mb-1 grid grid-cols-7 text-xs font-normal text-waterloo uppercase sm:text-sm">
+        <div
+          class="mb-1 grid grid-cols-7 t-caption-1-regular text-waterloo uppercase sm:t-body-3-regular"
+        >
           {#each weekdays as day}
             <div class="w-8 rounded-md">
               {day.slice(0, 2)}

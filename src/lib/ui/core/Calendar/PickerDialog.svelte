@@ -35,9 +35,7 @@
 </script>
 
 <Dialog class={cn('h-auto', className)}>
-  <h2
-    class="flex items-center justify-between fill-waterloo px-5 py-3 text-base font-medium text-fiord"
-  >
+  <h2 class="flex items-center justify-between fill-waterloo px-5 py-3 t-body-2-medium text-fiord">
     Choose a date
 
     <Button icon="close" iconSize="12" class="h-6" onclick={close} />
@@ -48,7 +46,7 @@
   <Button
     variant="fill"
     size="lg"
-    class="mx-5 mb-5 mt-6 justify-center"
+    class="mx-5 mt-6 mb-5 justify-center"
     onclick={() => {
       onChange?.(date)
       close()

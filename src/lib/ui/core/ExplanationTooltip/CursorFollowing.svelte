@@ -117,7 +117,12 @@
     class={cn('pointer-events-none fixed top-0 left-0 z-10 will-change-transform')}
     style:transform="translate3d({Math.round(x)}px, {Math.round(y)}px, 0)"
   >
-    <article class={cn('rounded-sm bg-fiord-day px-3 py-1.5 text-xs text-white-day', className)}>
+    <article
+      class={cn(
+        'rounded-sm bg-fiord-day px-3 py-1.5 t-caption-1-regular text-white-day',
+        className,
+      )}
+    >
       {explanation}
     </article>
   </div>

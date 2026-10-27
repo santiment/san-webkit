@@ -29,17 +29,17 @@
   class={cn('rounded-md px-8 py-4', role === 'USER' ? 'bg-athens sm:px-3!' : 'bg-white sm:px-0!')}
 >
   <header class="flex items-start gap-4 sm:mb-1.5! sm:items-center! sm:gap-2.5!">
-    <Picture
-      class="h-8 w-8 shrink-0 border border-transparent bg-white fill-rhino sm:h-6! sm:w-6!"
-    >
+    <Picture class="h-8 w-8 shrink-0 border border-transparent bg-white fill-rhino sm:h-6! sm:w-6!">
       <Svg id={role === 'ASSISTANT' ? 'turtoshi' : 'user'} w={iconSize} />
     </Picture>
 
     <div class="flex items-center gap-2">
-      <h4 class="text-base font-semibold text-rhino sm:text-sm!">
+      <h4 class="t-body-2-semibold text-rhino sm:t-body-3-medium!">
         {role === 'USER' ? 'You' : 'Turtoshi'}
       </h4>
-      <p class="text-xs text-waterloo sm:text-2xs!">Today {formatChatTime(insertedAt)}</p>
+      <p class="t-caption-1-regular text-waterloo sm:t-caption-2-medium!">
+        Today {formatChatTime(insertedAt)}
+      </p>
     </div>
   </header>
 
@@ -47,7 +47,7 @@
     <div class="flex flex-col-reverse gap-y-8 sm:flex-col!">
       <p
         class={cn(
-          'ai-chatbot-content w-fit max-w-full text-base [word-break:break-word] text-rhino',
+          'ai-chatbot-content w-fit max-w-full t-body-2-regular [word-break:break-word] text-rhino',
           role === 'USER' && 'whitespace-pre-wrap',
         )}
       >

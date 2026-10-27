@@ -63,9 +63,9 @@
 </script>
 
 {#if subscriptionPlan.$.formatted?.isTrialSupported && customer.$.isEligibleForSanbaseTrial}
-  <h2 class="text-base font-semibold text-rhino">How the Trial Works</h2>
+  <h2 class="t-body-2-semibold text-rhino">How the Trial Works</h2>
 
-  <div class="relative gap-4 fill-waterloo pl-9 pr-16 text-waterloo column md:pr-0">
+  <div class="relative column gap-4 fill-waterloo pr-16 pl-9 text-waterloo md:pr-0">
     {#snippet Step({
       name,
       icon,
@@ -76,7 +76,7 @@
       icon: { class?: string; id: string }
     })}
       <div class="step relative before:absolute">
-        <h3 class="items-center font-medium text-rhino row">
+        <h3 class="row items-center t-body-3-medium text-rhino">
           <Svg w="12" {...icon} class={cn('absolute -left-8 bg-athens', icon.class)}></Svg>
           {name}
         </h3>
@@ -91,8 +91,8 @@
     {/each}
   </div>
 {:else if isCardPayment}
-  Your subscription will automatically renew each {billingPeriod.$}. You will be charged ${price} on
-  your next billing cycle. You can cancel your subscription in Account settings at any time.
+  Your subscription will automatically renew each {billingPeriod.$}. You will be charged ${price} on your
+  next billing cycle. You can cancel your subscription in Account settings at any time.
 {:else}
   With the chosen payment method, your subscription will not renew automatically. You'll receive a
   friendly email reminder with easy steps to activate your subscription when you're ready.

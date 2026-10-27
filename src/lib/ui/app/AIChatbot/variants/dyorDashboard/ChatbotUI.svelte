@@ -34,7 +34,7 @@
 <Dialog
   class={cn(
     'top-auto right-6 bottom-6 left-auto flex h-[600px] w-[600px]',
-    'translate-none flex-col rounded-lg border border-porcelain bg-white px-6 pt-[14px] pb-6 text-base shadow-sm',
+    'translate-none flex-col rounded-lg border border-porcelain bg-white px-6 pt-[14px] pb-6 t-body-2-regular shadow-sm',
   )}
 >
   <div class="flex h-6 items-center justify-end">

@@ -64,17 +64,17 @@
   })
 </script>
 
-<div class="gap-3 column">
+<div class="column gap-3">
   <LabelInput
     label="Have a promo code?"
     placeholder="2H8vZG5P"
-    class="relative md:[&_input]:py-2 md:[&_input]:text-base"
+    class="relative md:[&_input]:py-2 md:[&_input]:t-body-2-regular"
     oninput={(e) => onInput(e.currentTarget.value.trim())}
     value={paymentCoupon.$?.value}
   >
     {#snippet right()}
       {#if state !== State.EMPTY}
-        <div class="absolute right-3 top-3 size-4" style="--gray11: var(--waterloo)">
+        <div class="absolute top-3 right-3 size-4" style="--gray11: var(--waterloo)">
           {#if state === State.VALID}
             <Svg id="checkmark-circle" class="fill-green"></Svg>
           {:else if state === State.INVALID}

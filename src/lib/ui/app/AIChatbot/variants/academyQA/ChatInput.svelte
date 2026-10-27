@@ -140,7 +140,7 @@
           'sm:h-[88px]! sm:items-start! sm:px-3! sm:py-2! sm:pr-[50px]!',
         )}
         inputClass={cn(
-          'resize-none py-0 pr-0 pl-12 sm:pl-0! sm:h-full! max-h-[72px] text-base',
+          'resize-none py-0 pr-0 pl-12 sm:pl-0! sm:h-full! max-h-[72px] t-body-2-regular',
           !initialIcon && 'pl-4',
         )}
         rows={1}
@@ -173,14 +173,14 @@
       bind:this={contentRef.$}
       class="w-(--bits-popover-anchor-width) rounded-md border border-porcelain bg-white px-6 py-4"
     >
-      <h4 class="mb-3 text-base font-semibold text-rhino sm:text-sm!">Suggested</h4>
+      <h4 class="mb-3 t-body-2-semibold text-rhino sm:t-body-3-medium!">Suggested</h4>
 
       <ul class="[&>li]:mb-3 [&>li]:last:mb-0 sm:[&>li]:mb-2.5">
         {#each predictions as prediction}
           <li>
             <Button
               variant="link"
-              class="inline-block h-auto p-0 text-left text-sm sm:text-base!"
+              class="inline-block h-auto p-0 text-left t-body-3-regular sm:t-body-2-regular!"
               onclick={() => handleSubmit(prediction.question)}
             >
               {prediction.question}

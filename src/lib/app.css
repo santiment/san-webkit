@@ -104,7 +104,7 @@
  */
 
   html {
-    @apply text-base;
+    @apply t-body-2-regular;
   }
 
   body {
@@ -112,8 +112,7 @@
     fill: var(--black);
     overflow-x: hidden;
     background-color: var(--white);
-    font-size: 14px;
-    line-height: 20px;
+    @apply t-body-3-regular;
   }
 }
 
@@ -187,8 +186,7 @@
     .expl-tooltip:hover::before {
       position: absolute;
       content: attr(aria-label);
-      font-size: 12px;
-      line-height: 16px;
+      @apply t-caption-1-regular;
       background: #505573;
       color: #fff;
       border-radius: 4px;
@@ -290,10 +288,10 @@
   }
 
   .ai-chatbot-content h2 {
-    @apply mb-2 text-lg font-semibold;
+    @apply mb-2 t-body-1-semibold;
   }
 
   .ai-chatbot-content h3 {
-    @apply mb-1.5 text-base font-semibold;
+    @apply mb-1.5 t-body-2-semibold;
   }
 }

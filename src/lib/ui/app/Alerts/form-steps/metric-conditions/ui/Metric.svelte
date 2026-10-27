@@ -27,7 +27,7 @@
     {/if}
   </div>
 
-  <p class="text-start text-xs text-waterloo">
+  <p class="text-start t-caption-1-regular text-waterloo">
     Notify me when an asset’s {label} moves a certain way
   </p>
 </Button>

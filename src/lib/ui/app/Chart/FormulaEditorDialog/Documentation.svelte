@@ -54,7 +54,7 @@
 </script>
 
 <section class="column flex-1 gap-3 overflow-auto p-4">
-  <h2 class="flex items-center gap-2 fill-waterloo text-base font-medium text-rhino">
+  <h2 class="flex items-center gap-2 fill-waterloo t-body-2-medium text-rhino">
     {#if definition.metric}
       <span class="rounded-md bg-athens px-2.5 text-fiord">
         {definition.label}

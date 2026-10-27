@@ -20,7 +20,7 @@
   <AskAIButton />
 </nav>
 
-<h1 class="mb-8 mt-11 text-center text-3xl text-rhino">
+<h1 class="mt-11 mb-8 text-center t-h3-regular text-rhino">
   Hi, I’m Turtoshi — your AI guide to Academy
 </h1>
 
@@ -36,7 +36,7 @@
     {#each queries as query}
       <Button
         variant="border"
-        class="border-porcelain text-xs"
+        class="border-porcelain t-caption-1-regular"
         onclick={() => aiChatbot.openWithPrompt(query)}
       >
         {query}

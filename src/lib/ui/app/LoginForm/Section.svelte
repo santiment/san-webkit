@@ -34,12 +34,12 @@
     className,
   )}
 >
-  <h2 class={cn('mb-6 text-2xl sm:mb-8 sm:font-medium', titleClass)}>{title}</h2>
+  <h2 class={cn('mb-6 t-h4-regular sm:mb-8 sm:t-h4-medium', titleClass)}>{title}</h2>
 
   {@render children()}
 
   {#if bottomLabel}
-    <div class="mt-6 text-base text-fiord">
+    <div class="mt-6 t-body-2-regular text-fiord">
       {bottomLabel}
       <Button href={bottomHref} variant="link" onclick={onBottomClick}>{bottomAction}</Button>
     </div>

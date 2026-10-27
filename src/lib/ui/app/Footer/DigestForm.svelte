@@ -65,7 +65,7 @@
 
 <form
   class={cn(
-    'flex rounded-lg border bg-white py-[3px] pr-1 pl-1.5 text-base text-black md:text-base',
+    'flex rounded-lg border bg-white py-[3px] pr-1 pl-1.5 t-body-2-regular text-black md:t-body-2-regular',
     className,
   )}
   onsubmit={handleSubmit}

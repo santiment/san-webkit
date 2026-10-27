@@ -37,7 +37,7 @@
 </script>
 
 <section class="relative p-4">
-  <h3 class="mb-1.5 row h-8 items-center gap-2 fill-waterloo px-2 font-medium text-fiord">
+  <h3 class="mb-1.5 row h-8 items-center gap-2 fill-waterloo px-2 t-body-3-medium text-fiord">
     <Svg id={icon} w="12"></Svg>
     {title}
   </h3>

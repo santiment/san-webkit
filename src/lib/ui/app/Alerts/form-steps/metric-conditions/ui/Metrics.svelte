@@ -49,7 +49,7 @@
       <Button
         variant="plain"
         class={cn(
-          'rounded-sm bg-athens px-4 py-2.5 font-semibold hover:text-green',
+          'rounded-sm bg-athens px-4 py-2.5 t-body-3-medium hover:text-green',
           isOpened && 'bg-green-light-1',
         )}
         onclick={() => onCategoryClick(category)}
@@ -63,7 +63,7 @@
             {@const { group } = metrics[0]}
 
             {#if group}
-              <h4 class="text-xs leading-[32px] font-semibold text-waterloo">{group}</h4>
+              <h4 class="t-caption-1-medium [line-height:32px] text-waterloo">{group}</h4>
             {/if}
 
             {#each metrics as metric (metric.key)}

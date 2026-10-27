@@ -206,7 +206,7 @@
 <Dialog
   class={cn(
     'flex h-full w-full max-w-[1024px]',
-    'flex-col rounded-lg border border-porcelain bg-white px-8 pt-[14px] pb-4 text-base shadow-sm',
+    'flex-col rounded-lg border border-porcelain bg-white px-8 pt-[14px] pb-4 t-body-2-regular shadow-sm',
     'sm:px-5!',
     className,
   )}
@@ -324,7 +324,9 @@
             {/snippet}
 
             {#snippet content()}
-              <p class="rounded-sm bg-fiord px-3 py-[5px] text-xs text-white">Scroll to latest</p>
+              <p class="rounded-sm bg-fiord px-3 py-[5px] t-caption-1-regular text-white">
+                Scroll to latest
+              </p>
             {/snippet}
           </Tooltip>
         </div>
@@ -338,7 +340,7 @@
     />
   </div>
 
-  <p class="mt-2 text-center text-sm text-casper sm:text-sm!">
+  <p class="mt-2 text-center t-body-3-regular text-casper sm:t-body-3-regular!">
     {isPhone
       ? 'Check important info for mistakes'
       : 'Limited to Santiment Academy, check important info for mistakes.'}

@@ -31,7 +31,7 @@
     <Svg id="arrow-right" w="10" />
   </Base.PrevButton>
   {#if isPhone}
-    <h3 class="text-base font-medium">
+    <h3 class="t-body-2-medium">
       {formatMonth(placeholder.month)}
       {placeholder.year}
     </h3>

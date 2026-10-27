@@ -51,10 +51,10 @@
 
 <section class="flex min-h-0 flex-1">
   <aside
-    class="relative flex h-full w-[374px] flex-col items-start overflow-auto border-r pb-6 pl-12 pr-10 pt-8"
+    class="relative flex h-full w-[374px] flex-col items-start overflow-auto border-r pt-8 pr-10 pb-6 pl-12"
   >
     <div class="mb-6 flex w-full items-center justify-between border-b pb-4">
-      <h2 class="text-xl">{schema.ui.label}</h2>
+      <h2 class="t-h4-regular">{schema.ui.label}</h2>
 
       {#if !alert}
         <Button
@@ -86,9 +86,9 @@
     </Button>
   </aside>
 
-  <main class="flex flex-1 flex-col overflow-auto pb-8 pl-10 pr-12 pt-9">
+  <main class="flex flex-1 flex-col overflow-auto pt-9 pr-12 pb-8 pl-10">
     <div class="mb-4 flex justify-between">
-      <h3 class="h-8 text-lg font-medium">{selectedStep.$.ui.label}</h3>
+      <h3 class="h-8 t-body-1-medium">{selectedStep.$.ui.label}</h3>
 
       {#if selectedStep.$.isValid.$ && nextStep.$}
         <Button

@@ -62,7 +62,7 @@
 </script>
 
 <section id="comparison" class={className}>
-  <h2 class="mb-16 text-center text-3xl font-medium sm:hidden">Detailed breakdown of plans</h2>
+  <h2 class="mb-16 text-center t-h3-medium sm:hidden">Detailed breakdown of plans</h2>
 
   <section
     class="flex overflow-clip rounded-sm border sm:rounded-none sm:border-x-0"

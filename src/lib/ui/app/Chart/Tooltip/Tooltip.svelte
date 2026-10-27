@@ -44,7 +44,7 @@
 
 {#if hoverPoint}
   {@const { datetime, seriesData } = hoverPoint}
-  <div class="pointer-events-none absolute top-2 left-1 z-10 rounded-sm border text-sm">
+  <div class="pointer-events-none absolute top-2 left-1 z-10 rounded-sm border t-body-3-regular">
     <section class="bg-athens/90 p-1 px-2">
       {formatDate(datetime)}
     </section>

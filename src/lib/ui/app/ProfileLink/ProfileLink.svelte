@@ -15,13 +15,13 @@
       <Button
         variant="plain"
         href={SANBASE_ORIGIN + '/profile/' + currentUser.$$.id}
-        class="link-as-bg font-medium md:text-base"
+        class="link-as-bg t-body-3-medium md:t-body-2-medium"
       >
         @{currentUser.$$.username}
       </Button>
 
       {#if currentUser.$$.email}
-        <p class="single-line text-xs text-waterloo md:text-sm">
+        <p class="single-line t-caption-1-regular text-waterloo md:t-body-3-regular">
           {currentUser.$$.email}
         </p>
       {/if}
