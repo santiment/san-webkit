@@ -1,6 +1,7 @@
 import plugin from 'tailwindcss/plugin'
 
 import { Colors } from '../colors.config.js'
+import { fontFamily, fontSize, fontWeight, typography } from '../src/lib/ui/utils/typography.js'
 
 export function hexToRgb(hex: string) {
   return (hex.slice(1).match(/\w{2}/g) || []).map((value) => parseInt(`0x${value}`))
@@ -49,3 +50,26 @@ export const createColors = plugin.withOptions(
     return { theme: { extend: { colors: resultColors } } }
   },
 )
+
+export function createTypography() {
+  return plugin(({ addUtilities }) => {
+    addUtilities(
+      Object.fromEntries(
+        Object.entries(typography).map(([className, { size, family, weight }]) => {
+          const [sizeValue, lineHeight] = fontSize[size]
+
+          return [
+            `.${className}`,
+            {
+              'font-family': fontFamily[family].join(', '),
+              'font-size': sizeValue,
+              'line-height': lineHeight,
+              'font-weight': fontWeight[weight],
+              'letter-spacing': family === 'anek' ? '0.01em' : '0',
+            },
+          ]
+        }),
+      ),
+    )
+  })
+}
