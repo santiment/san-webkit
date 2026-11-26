@@ -2,6 +2,7 @@ import type { UTCTimestamp } from '@santiment-network/chart-next'
 
 import { math, Timeseries } from './core.js'
 import { MathOperators } from './_operators.js'
+import { alignTimeseries } from './utils.js'
 
 const shift = math.typed('shift', {
   'Timeseries, number': (timeseries: Timeseries, period: number) => {
@@ -156,6 +157,62 @@ const scale = math.typed('scale', {
   },
 }) as (timeseries: Timeseries) => Timeseries
 
+const median = math.typed('median', {
+  'Timeseries, number': (timeseries: Timeseries, period: number) =>
+    new Timeseries(
+      calculateMedians(timeseries.values, parseRollingPeriod('median', period)),
+      timeseries.timestamps,
+    ),
+}) as (timeseries: Timeseries, period: number) => Timeseries
+
+const cummedian = math.typed('cummedian', {
+  Timeseries: (timeseries: Timeseries) =>
+    new Timeseries(calculateMedians(timeseries.values), timeseries.timestamps),
+}) as (timeseries: Timeseries) => Timeseries
+
+const corr = math.typed('corr', {
+  'Timeseries, Timeseries, number': (a: Timeseries, b: Timeseries, period: number) => {
+    period = parseRollingPeriod('corr', period)
+
+    const [alignedA, alignedB] = alignTimeseries(a, b)
+    const x = alignedA.values
+    const y = alignedB.values
+
+    const result = x.map((_, i) => {
+      const start = Math.max(0, i - period + 1)
+      const length = i - start + 1
+
+      let meanX = 0
+      let meanY = 0
+      for (let j = start; j <= i; j++) {
+        meanX += x[j]
+        meanY += y[j]
+      }
+      meanX /= length
+      meanY /= length
+
+      let covariance = 0
+      let varianceX = 0
+      let varianceY = 0
+      for (let j = start; j <= i; j++) {
+        const dx = x[j] - meanX
+        const dy = y[j] - meanY
+
+        covariance += dx * dy
+        varianceX += dx * dx
+        varianceY += dy * dy
+      }
+
+      // Correlation is undefined for a constant window, 0 is used instead (same as z_score)
+      const denominator = Math.sqrt(varianceX * varianceY)
+      return denominator ? covariance / denominator : 0
+    })
+
+    // First point has a single-value window, correlation is meaningless there
+    return new Timeseries(result.slice(1), alignedA.timestamps.slice(1))
+  },
+}) as (a: Timeseries, b: Timeseries, period: number) => Timeseries
+
 export const MathModifiers = {
   shift,
 
@@ -171,10 +228,59 @@ export const MathModifiers = {
   product,
   count,
 
+  median,
+  cummedian,
+  corr,
+
   rank,
   scale,
 
   value_at,
+}
+
+function parseRollingPeriod(name: string, period: number) {
+  // Fractional periods are floored. Period of 1 leaves data unchanged, smaller is meaningless
+  if (period < 2) {
+    throw new Error(`Invalid ${name} period: ${period}. Period must be at least 2`)
+  }
+
+  return Math.floor(period)
+}
+
+// Medians of a trailing window of `period` values at each point.
+// Without a period, window covers all values up to the current point.
+// Window is kept sorted: new value is inserted, value leaving the window is removed.
+function calculateMedians(values: number[], period?: number) {
+  const sorted: number[] = []
+
+  return values.map((value, i) => {
+    sorted.splice(findSortedIndex(sorted, value), 0, value)
+
+    if (period && i >= period) {
+      sorted.splice(findSortedIndex(sorted, values[i - period]), 1)
+    }
+
+    const middle = sorted.length >> 1
+    return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
+  })
+}
+
+// Binary search for the index of the first value not smaller than `value`
+function findSortedIndex(sorted: number[], value: number) {
+  let low = 0
+  let high = sorted.length
+
+  while (low < high) {
+    const middle = (low + high) >> 1
+
+    if (sorted[middle] < value) {
+      low = middle + 1
+    } else {
+      high = middle
+    }
+  }
+
+  return low
 }
 
 // Reduces a trailing window of `period` values at each point.
@@ -186,12 +292,7 @@ function createRollingWindowFunction<GName extends string>(
 ) {
   const apply = (timeseries: Timeseries, period?: number) => {
     if (period !== undefined) {
-      // Fractional periods are floored. Period of 1 leaves data unchanged, smaller is meaningless
-      if (period < 2) {
-        throw new Error(`Invalid ${name} period: ${period}. Period must be at least 2`)
-      }
-
-      period = Math.floor(period)
+      period = parseRollingPeriod(name, period)
     }
 
     const { values, timestamps } = timeseries

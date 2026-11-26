@@ -69,6 +69,46 @@ describe('rolling window', () => {
   })
 })
 
+describe('median', () => {
+  test('rolling median with odd and even periods', () => {
+    expect(values('median(m1, 3)')).toEqual([4, 5.5, 4, 7, 5, 5, 5, 3, 6, 6, 6, 7, 4, 7, 5])
+    expect(values('median(m1, 4)')).toEqual([
+      4, 5.5, 4, 5.5, 6, 3.5, 6.5, 4, 4.5, 7, 4.5, 6.5, 5.5, 5.5, 6,
+    ])
+    expect(() => evaluate('median(m1)')).toThrow()
+    expect(() => evaluate('median(m1, 1)')).toThrow('Period must be at least 2')
+  })
+
+  test('cummedian', () => {
+    expect(values('cummedian(m1)')).toEqual([
+      4, 5.5, 4, 5.5, 5, 4.5, 5, 4.5, 5, 5.5, 5, 5.5, 5, 5.5, 5,
+    ])
+  })
+})
+
+describe('corr', () => {
+  test('rolling correlation on aligned timestamps, first point skipped', () => {
+    const result = evaluate('corr(m1, m2, 3)')
+    const expected = [
+      -1, -0.9614837638945514, -0.9157242946978208, -0.996615895540124, 0.4539206495016018,
+      0.9721925470464077, 0.9871839871737306, 0.9571859726038533, 0.05014122105639004,
+    ]
+
+    expect(result.values).toHaveLength(expected.length)
+    expected.forEach((value, i) => expect(result.values[i]).toBeCloseTo(value))
+    expect(result.timestamps).toEqual(range(10).slice(1))
+  })
+
+  test('series with itself is fully correlated', () => {
+    values('corr(m1, m1, 5)').forEach((value: number) => expect(value).toBeCloseTo(1))
+  })
+
+  test('constant window gives 0', () => {
+    const x = new Timeseries([2, 2, 2], [1, 2, 3])
+    expect(SanFormulas.evaluate('corr(x, m1, 3)', { x, m1 }).values).toEqual([0, 0])
+  })
+})
+
 describe('rank', () => {
   test('percentile of each value, ties share a rank', () => {
     const smallerCounts = [4, 9, 1, 12, 6, 0, 11, 3, 8, 13, 1, 9, 4, 14, 6]

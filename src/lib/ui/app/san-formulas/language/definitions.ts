@@ -432,6 +432,51 @@ count(percent_change(m1, 1) > 0, 7)
   },
 
   {
+    ...FunctionSignature('median', ['data: Timeseries', 'm1'], ['period: Number', '14']),
+    icon: 'stack',
+
+    // @RELEASE:MD-COMPILE:START
+    documentation: `Rolling median: the middle value of the last \`period\` data points. Unlike a moving average, it is barely affected by single outliers or spikes.
+\`\`\`
+median(m1, 14)
+\`\`\`
+`,
+    // @RELEASE:MD-COMPILE:END
+  },
+
+  {
+    ...FunctionSignature('cummedian', ['data: Timeseries', 'm1']),
+    icon: 'stack',
+
+    // @RELEASE:MD-COMPILE:START
+    documentation: `Cumulative median: the middle value of all data points from the start of the timeseries up to each point.
+\`\`\`
+cummedian(m1)
+\`\`\`
+`,
+    // @RELEASE:MD-COMPILE:END
+  },
+
+  {
+    ...FunctionSignature(
+      'corr',
+      ['a: Timeseries', 'm1'],
+      ['b: Timeseries', 'm2'],
+      ['period: Number', '30'],
+    ),
+    icon: 'stack',
+
+    // @RELEASE:MD-COMPILE:START
+    documentation: `Rolling Pearson correlation between two timeseries over the last \`period\` data points, from -1 to 1. Values near 1 mean they move together, near -1 mean they move in opposite directions, and near 0 mean no linear relation. Only data points with matching timestamps are compared.
+\`\`\`
+# E.g. m1 is BTC price and m2 is ETH price
+corr(m1, m2, 30)
+\`\`\`
+`,
+    // @RELEASE:MD-COMPILE:END
+  },
+
+  {
     ...FunctionSignature('rank', ['data: Timeseries', 'm1']),
     icon: 'stack',
 
