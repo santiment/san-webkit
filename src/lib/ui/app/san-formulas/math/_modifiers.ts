@@ -170,6 +170,22 @@ const cummedian = math.typed('cummedian', {
     new Timeseries(calculateMedians(timeseries.values), timeseries.timestamps),
 }) as (timeseries: Timeseries) => Timeseries
 
+// Population std over all points so far (Welford), consistent with `std`
+const cumstd = math.typed('cumstd', {
+  Timeseries: (timeseries: Timeseries) => {
+    let mean = 0
+    let m2 = 0
+    const result = timeseries.values.map((value, i) => {
+      const delta = value - mean
+      mean += delta / (i + 1)
+      m2 += delta * (value - mean)
+      return Math.sqrt(m2 / (i + 1))
+    })
+
+    return new Timeseries(result, timeseries.timestamps)
+  },
+}) as (timeseries: Timeseries) => Timeseries
+
 const corr = math.typed('corr', {
   'Timeseries, Timeseries, number': (a: Timeseries, b: Timeseries, period: number) => {
     period = parseRollingPeriod('corr', period)
@@ -230,6 +246,7 @@ export const MathModifiers = {
 
   median,
   cummedian,
+  cumstd,
   corr,
 
   rank,

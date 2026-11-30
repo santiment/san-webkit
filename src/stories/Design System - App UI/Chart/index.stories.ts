@@ -96,7 +96,7 @@ export const PriceFormula: Story = {
         apiMetricName: 'FORMULA_2',
         label: 'Derived formula - Price SMA(SMA(30), 5)',
 
-        scaleId: 'right-price_usd',
+        // scaleId: 'right-price_usd',
         formula: {
           id: '5978ed91-2678-4c27-9d18-165cfca87eb2',
           name: 'Derived formula - Price SMA(SMA(30), 5)',

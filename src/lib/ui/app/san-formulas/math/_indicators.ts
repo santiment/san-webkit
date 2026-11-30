@@ -5,6 +5,7 @@ import {
   atr as calculateATR,
   zScore as calculateZScore,
   wma as calculateWMA,
+  movingStandardDeviation as calculateMovingStd,
 } from 'indicatorts'
 
 import { math, Timeseries } from './core.js'
@@ -62,6 +63,16 @@ const z_score = math.typed('z_score', {
   },
 })
 
+const std = math.typed('std', {
+  'Timeseries, number': (timeseries: Timeseries, period: number) => {
+    const toSafePeriod = toSafePeriodValues.bind(null, period)
+    return new Timeseries(
+      toSafePeriod(calculateMovingStd(timeseries.values, { period })),
+      toSafePeriod(timeseries.timestamps),
+    )
+  },
+})
+
 export const MathIndicators = {
   sma,
   ema,
@@ -71,4 +82,5 @@ export const MathIndicators = {
   atr,
 
   z_score,
+  std,
 }

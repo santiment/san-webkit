@@ -189,6 +189,23 @@ x1 = z_score(m1, 14)
   },
 
   {
+    ...FunctionSignature('std', ['data: Timeseries', 'm1'], ['period: Number', '20']),
+    icon: 'stack',
+
+    // @RELEASE:MD-COMPILE:START
+    documentation: `Moving Standard Deviation measures how spread out the last period values are around their average. A higher value means stronger volatility, a lower value means the timeseries is calmer.
+\`\`\`
+std(m1, 20)
+\`\`\`
+
+You can also save the result in a local variable for later use.
+\`\`\`
+x1 = std(m2, 7)
+\`\`\``,
+    // @RELEASE:MD-COMPILE:END
+  },
+
+  {
     ...FunctionSignature('pow', ['base: Number | Timeseries', 'm1'], ['power: Number', '10']),
     icon: 'stack',
 
@@ -469,6 +486,19 @@ median(m1, 14)
     documentation: `Cumulative median: the middle value of all data points from the start of the timeseries up to each point.
 \`\`\`
 cummedian(m1)
+\`\`\`
+`,
+    // @RELEASE:MD-COMPILE:END
+  },
+
+  {
+    ...FunctionSignature('cumstd', ['data: Timeseries', 'm1']),
+    icon: 'stack',
+
+    // @RELEASE:MD-COMPILE:START
+    documentation: `Cumulative standard deviation: how spread out all data points are around their average, from the start of the timeseries up to each point. It depends on the selected date range and changes less as more data accumulates, so for tracking volatility prefer \`std(m1, period)\`.
+\`\`\`
+cumstd(m1)
 \`\`\`
 `,
     // @RELEASE:MD-COMPILE:END
