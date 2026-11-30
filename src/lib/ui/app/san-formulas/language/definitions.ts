@@ -118,6 +118,23 @@ x1 = ema(m2, 7)
   },
 
   {
+    ...FunctionSignature('wma', ['data: Timeseries', 'm1'], ['period: Number', '30']),
+    icon: 'stack',
+
+    // @RELEASE:MD-COMPILE:START
+    documentation: `Weighted Moving Average (WMA) averages the last period values, giving newer values more weight: the newest is weighted by period, the oldest by 1. It reacts to recent changes faster than a Simple Moving Average.
+\`\`\`
+wma(m1, 30)
+\`\`\`
+
+You can also save the result in a local variable for later use.
+\`\`\`
+x1 = wma(m2, 7)
+\`\`\``,
+    // @RELEASE:MD-COMPILE:END
+  },
+
+  {
     ...FunctionSignature('rsi', ['data: Timeseries', 'm1'], ['period: Number', '30']),
     icon: 'stack',
 

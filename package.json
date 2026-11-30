@@ -140,7 +140,7 @@
     "graphql": "^16.8.2",
     "highlight.js": "^11.11.1",
     "husky": "^9.0.11",
-    "indicatorts": "^2.2.2",
+    "indicatorts": "^2.6.1",
     "lint-staged": "^15.2.2",
     "lottie-web": "^5.13.0",
     "magic-string": "^0.30.10",
