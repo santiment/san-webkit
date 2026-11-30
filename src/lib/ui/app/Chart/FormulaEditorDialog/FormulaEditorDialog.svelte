@@ -166,6 +166,8 @@
         use:safeTriangle.parent
         class="relative column max-w-[340px] min-w-[272px] shrink-0 divide-y overflow-auto border-r"
       >
+        <SafeTriangle {safeTriangle}></SafeTriangle>
+
         <Definitions
           icon="chart"
           title="Chart metrics"
@@ -190,8 +192,6 @@
             {definition.label}
           {/snippet}
         </Definitions>
-
-        <SafeTriangle {safeTriangle}></SafeTriangle>
       </div>
 
       <Documentation
