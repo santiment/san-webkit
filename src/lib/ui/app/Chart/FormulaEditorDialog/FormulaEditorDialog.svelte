@@ -13,6 +13,7 @@
   import { MetricType, type TMetricFormula } from '$lib/ctx/metrics-registry/types/index.js'
   import Input from '$ui/core/Input/Input.svelte'
   import Button from '$ui/core/Button/Button.svelte'
+  import SafeTriangle, { useSafeTriangleFlow } from '$ui/app/SafeTriangle/index.js'
   import {
     createVariableDefinition,
     createChartVariableDocumentation,
@@ -42,6 +43,8 @@
 
   const { metricSeries } = useMetricSeriesCtx.get()
   const { getAssetBySlug } = useAssetsCtx.get()
+
+  const { safeTriangle } = useSafeTriangleFlow()
 
   const chartVariables = metricSeries.$.map((item, i) => {
     if (i === index) return null
@@ -160,7 +163,8 @@
     <div class="flex flex-1 overflow-hidden border-y">
       <div
         bind:this={definitionsElement}
-        class="column max-w-[340px] min-w-[272px] shrink-0 divide-y overflow-auto border-r"
+        use:safeTriangle.parent
+        class="relative column max-w-[340px] min-w-[272px] shrink-0 divide-y overflow-auto border-r"
       >
         <Definitions
           icon="chart"
@@ -186,6 +190,8 @@
             {definition.label}
           {/snippet}
         </Definitions>
+
+        <SafeTriangle {safeTriangle}></SafeTriangle>
       </div>
 
       <Documentation
