@@ -10,6 +10,24 @@ const m2 = new Timeseries([3, -2, 12, 0, 6, -5, 9, 1, 8, 2], range(10))
 const evaluate = (expr: string) => SanFormulas.evaluate(expr, { m1, m2 })
 const values = (expr: string) => evaluate(expr).values
 
+describe('diff / shift (pandas semantics)', () => {
+  test('diff with positive period subtracts the previous point', () => {
+    const result = evaluate('diff(m2, 1)')
+    expect(result.values).toEqual([-5, 14, -12, 6, -11, 14, -8, 7, -6])
+    expect(result.timestamps).toEqual(range(10).slice(1))
+  })
+
+  test('diff with negative period subtracts the next point', () => {
+    const result = evaluate('diff(m2, -1)')
+    expect(result.values).toEqual([5, -14, 12, -6, 11, -14, 8, -7, 6])
+    expect(result.timestamps).toEqual(range(9))
+  })
+
+  test('shift with positive period lags values', () => {
+    expect(evaluate('shift(m2, 1)').timestamps).toEqual(range(11).slice(1))
+  })
+})
+
 describe('max / min', () => {
   test('reduce numbers and timeseries values into a number', () => {
     expect(evaluate('max(m1)')).toBe(11)

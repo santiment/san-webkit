@@ -323,11 +323,11 @@ min(m1, m2, 0)
 shift(m1, 1)
 \`\`\`
 
-Shifting a daily closing price series by -1 day creates a lagged series, which is commonly used to calculate day-over-day price changes or to build custom momentum indicators.
+Shifting a daily closing price series by 1 day creates a lagged series, which is commonly used to calculate day-over-day price changes or to build custom momentum indicators. A negative period shifts to the left, so each point gets a future value.
 \`\`\`
 # E.g. m1 is a price timeseries with granularity of 1 day
-# Shifting a timeseries by 1 day to the left
-yesterday_price = shift(m1, -1)
+# Shifting a timeseries by 1 day to the right
+yesterday_price = shift(m1, 1)
 daily_change = m1 - yesterday_price
 \`\`\`
 `,
@@ -339,16 +339,12 @@ daily_change = m1 - yesterday_price
     icon: 'stack',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Difference (diff) function calculates the simple difference between the current value in a timeseries and a value at a specified offset period.
-\`\`\`
-# Calculate a difference between the current and next data point
-diff(m1, 1)
-\`\`\`
+    documentation: `The Difference (diff) function calculates the simple difference between the current value in a timeseries and the value period points before it. A negative period compares with a future point instead.
 
 With a daily series, it subtracts the previous day's price from today's price, showing the day-over-day change.
 \`\`\`
 # E.g. m1 is a price timeseries with granularity of 1 day
-diff(m1, -1)
+diff(m1, 1)
 \`\`\`
 `,
     // @RELEASE:MD-COMPILE:END
