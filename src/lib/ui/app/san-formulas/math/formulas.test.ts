@@ -84,6 +84,16 @@ describe('median', () => {
       4, 5.5, 4, 5.5, 5, 4.5, 5, 4.5, 5, 5.5, 5, 5.5, 5, 5.5, 5,
     ])
   })
+
+  test('cumstd', () => {
+    const result = values('cumstd(m1)') as number[]
+    const expected = m1.values.map((_, i) => {
+      const window = m1.values.slice(0, i + 1)
+      const mean = window.reduce((a, b) => a + b, 0) / window.length
+      return Math.sqrt(window.reduce((a, b) => a + (b - mean) ** 2, 0) / window.length)
+    })
+    result.forEach((value, i) => expect(value).toBeCloseTo(expected[i], 10))
+  })
 })
 
 describe('corr', () => {
