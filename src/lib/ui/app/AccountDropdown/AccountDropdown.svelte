@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type ComponentProps } from 'svelte'
+  import { type ComponentProps, type Snippet } from 'svelte'
 
   import { trackEvent } from '$lib/analytics/index.js'
   import { useCustomerCtx } from '$lib/ctx/customer/index.js'
@@ -17,11 +17,16 @@
   type TProps = {
     class?: string
     version?: string
-    onAcknowledgmentsClick?: () => void
+    children?: Snippet
     onLogout?: () => void
   }
 
-  const { class: className, version = '1.0.0', onAcknowledgmentsClick, onLogout }: TProps = $props()
+  const {
+    class: className,
+    version = '1.0.0',
+    children: dropdownChildren,
+    onLogout,
+  }: TProps = $props()
 
   const { currentUser } = useCustomerCtx()
   const { ui } = useUiCtx()
@@ -98,11 +103,7 @@
           <Switch checked={ui.$$.isNightMode} onCheckedChange={toggleNightMode} />
         </Button>
 
-        {#if onAcknowledgmentsClick}
-          <Button class="hover:text-rhino" variant="ghost" onclick={() => onAcknowledgmentsClick()}>
-            Acknowledgments
-          </Button>
-        {/if}
+        {@render dropdownChildren?.()}
 
         {#if currentUser.$$}
           <Button
