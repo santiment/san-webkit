@@ -60,7 +60,8 @@ export function getProductPlans(
   if (!productPlans) return null
 
   const plans = productPlans.plans
-    .filter((plan) => listOfPlans.has(plan.name) && !plan.isDeprecated)
+    .filter((plan) => listOfPlans.has(plan.name))
+    .filter((plan) => !plan.isDeprecated || plan.name === SubscriptionPlan.CUSTOM.key)
     .sort((a, b) =>
       a.name === SubscriptionPlan.CUSTOM.key
         ? 1
