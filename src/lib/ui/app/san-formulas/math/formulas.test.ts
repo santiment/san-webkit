@@ -38,6 +38,18 @@ describe('max / min', () => {
   })
 })
 
+describe('if', () => {
+  test('number condition returns a whole branch', () => {
+    expect(evaluate('if(1, m1, m2)')).toBe(m1)
+    expect(evaluate('if(0, m1, m2)')).toBe(m2)
+    expect(evaluate('if(0, 2, 3)')).toBe(3)
+  })
+
+  test('timeseries condition picks a branch per data point', () => {
+    expect(values('if(m2 > 0, 1, -1)')).toEqual([1, -1, 1, -1, 1, -1, 1, 1, 1, 1])
+  })
+})
+
 describe('rolling window', () => {
   test('rolmax', () => {
     expect(values('rolmax(m1, 3)')).toEqual([4, 7, 7, 9, 9, 9, 8, 8, 8, 10, 10, 10, 7, 11, 11])

@@ -8,7 +8,13 @@
   import Svg from '$ui/core/Svg/Svg.svelte'
 
   type TProps = {
-    definition: { icon?: string; label: string; documentation: string; metric?: TDocMetric }
+    definition: {
+      icon?: string
+      label: string
+      documentation: string
+      metric?: TDocMetric
+      returns?: string
+    }
   }
   const { definition }: TProps = $props()
 
@@ -57,6 +63,10 @@
     {:else}
       <Svg id={definition.icon!}></Svg>
       {definition.label}
+      {#if definition.returns}
+        <Svg id="right-arrow" w="10" h="5"></Svg>
+        <span class="font-normal text-waterloo">{definition.returns}</span>
+      {/if}
     {/if}
   </h2>
 

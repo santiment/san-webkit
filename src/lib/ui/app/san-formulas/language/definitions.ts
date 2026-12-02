@@ -86,9 +86,10 @@ export const DEFINITIONS = [
   {
     ...FunctionSignature('sma', ['data: Timeseries', 'm1'], ['period: Number', '30']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `Simple Moving Average (SMA) indicator calculates the average of a timeseries over a specified period by summing closing values and dividing by the number of periods. It smooths timeseries data to identify trends by reducing noise from short-term fluctuations.
+    documentation: `The Simple Moving Average (SMA) indicator calculates the average of the last \`period\` values of a timeseries by summing them and dividing by the number of periods. It smooths timeseries data to identify trends by reducing noise from short-term fluctuations.
 \`\`\`
 sma(m1, 30)
 \`\`\`
@@ -103,9 +104,10 @@ x1 = sma(m2, 7)
   {
     ...FunctionSignature('ema', ['data: Timeseries', 'm1'], ['period: Number', '30']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Exponential Moving Average (EMA) indicator gives more weight to recent values in a timeseries over a specified period, reacting faster to value changes than a Simple Moving Average. It's commonly used to spot trends early and filter out minor price fluctuations.
+    documentation: `The Exponential Moving Average (EMA) indicator gives more weight to recent values in a timeseries over a specified period, reacting faster to value changes than a Simple Moving Average. It is commonly used to spot trends early and filter out minor price fluctuations.
 \`\`\`
 ema(m1, 30)
 \`\`\`
@@ -120,9 +122,10 @@ x1 = ema(m2, 7)
   {
     ...FunctionSignature('wma', ['data: Timeseries', 'm1'], ['period: Number', '30']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `Weighted Moving Average (WMA) averages the last period values, giving newer values more weight: the newest is weighted by period, the oldest by 1. It reacts to recent changes faster than a Simple Moving Average.
+    documentation: `The Weighted Moving Average (WMA) averages the last \`period\` values, giving newer values more weight: the newest is weighted by \`period\`, the oldest by 1. It reacts to recent changes faster than a Simple Moving Average.
 \`\`\`
 wma(m1, 30)
 \`\`\`
@@ -135,13 +138,14 @@ x1 = wma(m2, 7)
   },
 
   {
-    ...FunctionSignature('rsi', ['data: Timeseries', 'm1'], ['period: Number', '30']),
+    ...FunctionSignature('rsi', ['data: Timeseries', 'm1'], ['period: Number', '14']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `The Relative Strength Index (RSI) measures the speed and magnitude of value movements in a timeseries over a specified period, indicating whether an asset is overbought (high RSI) or oversold (low RSI). It helps traders identify potential reversals or trend strength.
 \`\`\`
-rsi(m1, 30)
+rsi(m1, 14)
 \`\`\`
 
 You can also save the result in a local variable for later use.
@@ -154,9 +158,10 @@ x1 = rsi(m2, 7)
   {
     ...FunctionSignature('atr', ['data: OHLC_Timeseries', 'm1'], ['period: Number', '14']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Average True Range (ATR) is a technical analysis indicator that measures market volatility by averaging the range of price movement over a specified period.  It does not indicate direction, but rather the intensity of price swings, making it useful for setting stop-losses and gauging breakout strength.
+    documentation: `The Average True Range (ATR) is a technical analysis indicator that measures market volatility by averaging the range of price movement over a specified period. It does not indicate direction, but rather the intensity of price swings, making it useful for setting stop-losses and gauging breakout strength.
 \`\`\`
 # m1 metric must include OHLC (open/high/low/close) data
 atr(m1, 14)
@@ -173,9 +178,10 @@ x1 = atr(m1, 14)
   {
     ...FunctionSignature('z_score', ['data: Timeseries', 'm1'], ['period: Number', '14']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Z Score measures how many standard deviations a current data point in a timeseries is from its average value over a specified period, helping traders identify extremes and potential mean reversion points. A high positive or negative score suggests the value is unusually far from its recent average.
+    documentation: `The Z Score measures how many standard deviations the current data point in a timeseries is from its average value over a specified period, helping traders identify extremes and potential mean reversion points. A high positive or negative score suggests the value is unusually far from its recent average.
 \`\`\`
 z_score(m1, 14)
 \`\`\`
@@ -191,9 +197,10 @@ x1 = z_score(m1, 14)
   {
     ...FunctionSignature('std', ['data: Timeseries', 'm1'], ['period: Number', '20']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `Moving Standard Deviation measures how spread out the last period values are around their average. A higher value means stronger volatility, a lower value means the timeseries is calmer.
+    documentation: `The Moving Standard Deviation measures how spread out the last \`period\` values are around their average. A higher value means stronger volatility, a lower value means the timeseries is calmer.
 \`\`\`
 std(m1, 20)
 \`\`\`
@@ -208,9 +215,10 @@ x1 = std(m2, 7)
   {
     ...FunctionSignature('pow', ['base: Number | Timeseries', 'm1'], ['power: Number', '10']),
     icon: 'stack',
+    returns: 'Number | Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Power (pow) function raises a number or each value in a timeseries to the power of a given base (default is 10). Commonly used to amplify small price changes or scale values exponentially for custom indicator calculations.
+    documentation: `The Power (pow) function raises a number or each value in a timeseries to the given power. Commonly used to amplify small price changes or scale values exponentially for custom indicator calculations.
 
 \`\`\`
 # 100 raised to the power of 2 is 10,000
@@ -229,9 +237,10 @@ pow(m1, 2)
   {
     ...FunctionSignature('log', ['a: Number | Timeseries', 'm1'], ['base?: Number', '10']),
     icon: 'stack',
+    returns: 'Number | Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Logarithm (log) function calculates the logarithm of a number or each value in a timeseries to a specified base (default is natural logarithm). Commonly used to normalize price data, measure proportional change, or compress large value ranges for smoother analysis.
+    documentation: `The Logarithm (log) function calculates the logarithm of a number or each value in a timeseries to a specified base (natural logarithm if no base is given). Commonly used to normalize price data, measure proportional change, or compress large value ranges for smoother analysis.
 \`\`\`
 # The logarithm of 100 to the base 10 is 2
 log(100, 10)
@@ -249,9 +258,10 @@ log(m1, 10)
   {
     ...FunctionSignature('exp', ['a: Number | Timeseries', 'm1']),
     icon: 'stack',
+    returns: 'Number | Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Exponential (exp) function calculates the exponential value (e raised to the power) of a number or each value in a timeseries. Useful for reversing logarithmic scaling, modeling continuous growth, and calculating certain volatility or probability metrics in finance.
+    documentation: `The Exponential (exp) function raises e to the power of a number or each value in a timeseries. Useful for reversing logarithmic scaling, modeling continuous growth, and calculating certain volatility or probability metrics in finance.
 \`\`\`
 original_values = exp(log(m1))
 \`\`\`
@@ -262,6 +272,7 @@ original_values = exp(log(m1))
   {
     ...FunctionSignature('absolute', ['a: Number | Timeseries', 'm1']),
     icon: 'stack',
+    returns: 'Number | Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `The Absolute function returns the non-negative value of a number or each value in a timeseries. Useful for calculating distances from zero, such as the magnitude of price changes or the size of deviations from a moving average.
@@ -279,8 +290,13 @@ absolute(m1)
   },
 
   {
-    ...FunctionSignature('max', ['a: Number | Timeseries', 'm1'], ['...values', '0']),
+    ...FunctionSignature(
+      'max',
+      ['a: Number | Timeseries', 'm1'],
+      ['...values: Number | Timeseries', '0'],
+    ),
     icon: 'stack',
+    returns: 'Number',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Returns the largest value among all provided numbers and timeseries values. The result is always a single number.
@@ -296,8 +312,13 @@ max(m1, m2, 0)
   },
 
   {
-    ...FunctionSignature('min', ['a: Number | Timeseries', 'm1'], ['...values', '0']),
+    ...FunctionSignature(
+      'min',
+      ['a: Number | Timeseries', 'm1'],
+      ['...values: Number | Timeseries', '0'],
+    ),
     icon: 'stack',
+    returns: 'Number',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Returns the smallest value among all provided numbers and timeseries values. The result is always a single number.
@@ -315,9 +336,10 @@ min(m1, m2, 0)
   {
     ...FunctionSignature('shift', ['data: Timeseries', 'm1'], ['period: Number', '1']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Shift function moves a timeseries forward or backward in time by a specified period (depends on the granularity of the timeseries), allowing you to compare current values with past or future data points.
+    documentation: `The Shift function moves a timeseries forward or backward in time by a specified number of data points (the time step depends on the granularity of the timeseries), allowing you to compare current values with past or future data points.
 \`\`\`
 # Shifting a timeseries by 1 period to the right
 shift(m1, 1)
@@ -337,9 +359,10 @@ daily_change = m1 - yesterday_price
   {
     ...FunctionSignature('diff', ['data: Timeseries', 'm1'], ['period: Number', '1']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Difference (diff) function calculates the simple difference between the current value in a timeseries and the value period points before it. A negative period compares with a future point instead.
+    documentation: `The Difference (diff) function calculates the simple difference between the current value in a timeseries and the value \`period\` data points before it. A negative period compares with a future point instead. Data points without a counterpart are skipped.
 
 With a daily series, it subtracts the previous day's price from today's price, showing the day-over-day change.
 \`\`\`
@@ -353,6 +376,7 @@ diff(m1, 1)
   {
     ...FunctionSignature('percent_change', ['data: Timeseries', 'm1'], ['period: Number', '1']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Calculates how much each value changed relative to the value \`period\` data points earlier, as a fraction (0.05 is +5%). The first \`period\` data points are skipped.
@@ -367,9 +391,10 @@ weekly_return = percent_change(m1, 7)
   {
     ...FunctionSignature('cumprod', ['data: Timeseries', 'm1']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Cumulative Product (cumprod) function calculates the running cumulative product of all values in a timeseries, which multiplies each new value by the previous product.
+    documentation: `The Cumulative Product (cumprod) function calculates the running product of all values in a timeseries, multiplying each new value by the previous product.
 \`\`\`
 cumprod(m1)
 \`\`\`
@@ -380,9 +405,10 @@ cumprod(m1)
   {
     ...FunctionSignature('cumsum', ['data: Timeseries', 'm1']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `The Cumulative Sum (cumsum) function calculates the running total (cumulative sum) of all values in a timeseries, continuously adding each new value to the previous sum.
+    documentation: `The Cumulative Sum (cumsum) function calculates the running total of all values in a timeseries, adding each new value to the previous sum.
 \`\`\`
 cumsum(m1)
 \`\`\`
@@ -393,13 +419,14 @@ cumsum(m1)
   {
     ...FunctionSignature('rolmax', ['data: Timeseries', 'm1'], ['period?: Number', '14']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Rolling maximum: the highest value over the last \`period\` data points. Without a period, it is the highest value seen so far.
 \`\`\`
 rolmax(m1, 14)
 
-# Drawdown from the all-time high
+# Drawdown from the highest value so far
 m1 / rolmax(m1) - 1
 \`\`\`
 `,
@@ -409,6 +436,7 @@ m1 / rolmax(m1) - 1
   {
     ...FunctionSignature('rolmin', ['data: Timeseries', 'm1'], ['period?: Number', '14']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Rolling minimum: the lowest value over the last \`period\` data points. Without a period, it is the lowest value seen so far.
@@ -422,6 +450,7 @@ rolmin(m1, 14)
   {
     ...FunctionSignature('sum', ['data: Timeseries', 'm1'], ['period: Number', '7']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Rolling sum: the total of the last \`period\` data points. Useful for accumulating volume or counts over time.
@@ -436,6 +465,7 @@ weekly_volume = sum(m1, 7)
   {
     ...FunctionSignature('product', ['data: Timeseries', 'm1'], ['period: Number', '7']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Rolling product: all values of the last \`period\` data points multiplied together. Commonly used to compound returns.
@@ -450,6 +480,7 @@ product(1 + percent_change(m1, 1), 30) - 1
   {
     ...FunctionSignature('count', ['condition: Timeseries', 'm1 > 0'], ['period: Number', '7']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Counts how many of the last \`period\` data points satisfy a condition. Any non-zero value counts as satisfied.
@@ -464,6 +495,7 @@ count(percent_change(m1, 1) > 0, 7)
   {
     ...FunctionSignature('median', ['data: Timeseries', 'm1'], ['period: Number', '14']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Rolling median: the middle value of the last \`period\` data points. Unlike a moving average, it is barely affected by single outliers or spikes.
@@ -477,6 +509,7 @@ median(m1, 14)
   {
     ...FunctionSignature('cummedian', ['data: Timeseries', 'm1']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Cumulative median: the middle value of all data points from the start of the timeseries up to each point.
@@ -490,6 +523,7 @@ cummedian(m1)
   {
     ...FunctionSignature('cumstd', ['data: Timeseries', 'm1']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Cumulative standard deviation: how spread out all data points are around their average, from the start of the timeseries up to each point. It depends on the selected date range and changes less as more data accumulates, so for tracking volatility prefer \`std(m1, period)\`.
@@ -508,6 +542,7 @@ cumstd(m1)
       ['period: Number', '30'],
     ),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Rolling Pearson correlation between two timeseries over the last \`period\` data points, from -1 to 1. Values near 1 mean they move together, near -1 mean they move in opposite directions, and near 0 mean no linear relation. Only data points with matching timestamps are compared.
@@ -522,6 +557,7 @@ corr(m1, m2, 30)
   {
     ...FunctionSignature('rank', ['data: Timeseries', 'm1']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Replaces each value with its rank between 0 and 1: the smallest value becomes 0, the largest becomes 1, and the rest are spaced evenly by order. Only the ordering matters, not the size of the gaps between values.
@@ -535,6 +571,7 @@ rank(m1)
   {
     ...FunctionSignature('scale', ['data: Timeseries', 'm1']),
     icon: 'stack',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
     documentation: `Rescales values to the range from -1 to 1: the minimum becomes -1, the maximum becomes 1, and relative distances between values are preserved. Useful for comparing metrics with very different magnitudes on one chart.
@@ -552,9 +589,10 @@ scale(m1) - scale(m2)
       ['selector: Selector', '{slug: "bitcoin"}'],
     ),
     icon: 'asset-small',
+    returns: 'Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `Fetches a timeseries metric (e.g., price, volume) for a given cryptocurrency (like Bitcoin) from Sanbase API.
+    documentation: `Fetches a timeseries metric (e.g., price, volume) for a given cryptocurrency (e.g., Bitcoin) from the Sanbase API.
 \`\`\`
 api_metric("price_usd", {slug: "bitcoin"})
 \`\`\`
@@ -569,9 +607,10 @@ x1 = api_metric("price_usd", {slug: "bitcoin"})
   {
     ...FunctionSignature('selector_from', ['chart_metric: Timeseries', 'm1']),
     icon: 'alert',
+    returns: 'Selector',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `Extracts the selector (e.g., "Bitcoin") from an existing chart metric. Useful for reusing the dynamic selector in other functions.
+    documentation: `Extracts the selector (e.g., \`{slug: "bitcoin"}\`) from an existing chart metric. Useful for reusing the dynamic selector in other functions.
 \`\`\`
 selector_from(m1)
 \`\`\`
@@ -587,14 +626,15 @@ x1 = api_metric("price_usd", m1_selector)
   {
     ...FunctionSignature(
       'if',
-      ['condition: Boolean', 'm1 > m2'],
+      ['condition: Number | Timeseries', 'm1 > m2'],
       ['if_true: Number | Timeseries', '1'],
       ['if_false: Number | Timeseries', '-1'],
     ),
     icon: 'stack',
+    returns: 'Number | Timeseries',
 
     // @RELEASE:MD-COMPILE:START
-    documentation: `
+    documentation: `Picks \`if_true\` for each data point where the condition is satisfied (any non-zero value) and \`if_false\` otherwise.
 \`\`\`
 # ==, !=, <, <=, >, >=
 if(m1 > m2, 1, 0)
