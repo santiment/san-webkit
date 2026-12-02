@@ -17,7 +17,7 @@
   type TProps = {
     class?: string
     version?: string
-    children?: Snippet
+    children?: Snippet<[() => void]>
     onLogout?: () => void
   }
 
@@ -103,7 +103,7 @@
           <Switch checked={ui.$$.isNightMode} onCheckedChange={toggleNightMode} />
         </Button>
 
-        {@render dropdownChildren?.()}
+        {@render dropdownChildren?.(close)}
 
         {#if currentUser.$$}
           <Button
