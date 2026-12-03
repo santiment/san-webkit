@@ -529,11 +529,12 @@ export const useMetricSeriesCtx = createCtx(
           fireSeriesDeleteEvent(deleted[0], series)
         },
 
-        deleteSeries(metricSeries: TSeries) {
+        deleteSeries(metricSeries: TSeries): boolean {
           const index = series.indexOf(metricSeries)
-          if (index === -1) return
+          if (index === -1) return false
 
           this.delete(index)
+          return true
         },
 
         findById(id: string | undefined) {
