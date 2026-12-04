@@ -3,13 +3,14 @@ import type { ActionReturn } from 'svelte/action'
 import { extendTailwindMerge, type ClassNameValue } from 'tailwind-merge'
 import { BROWSER } from 'esm-env'
 
-import { typography } from './typography.js'
+import { fontSize, typography } from './typography.js'
 
 export { applyStyles, preserveStyles, type TStyles } from 'drawer-svelte'
 
 const twMerge = extendTailwindMerge<'typography'>({
   extend: {
     classGroups: {
+      'font-size': [{ text: Object.keys(fontSize) }],
       typography: Object.keys(typography),
     },
     conflictingClassGroups: {
