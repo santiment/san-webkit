@@ -88,9 +88,9 @@
       rounded: { true: 'rounded-[14px]' },
       circle: { true: 'rounded-full' },
       size: {
-        auto: 'h-8 py-[5px] sm:h-10 sm:py-1.5 sm:text-base',
+        auto: 'h-8 py-[5px] sm:h-10 sm:py-1.5',
         md: 'h-8 py-[5px]',
-        lg: 'h-10 py-1.5 text-base',
+        lg: 'h-10 py-1.5 t-body-2-regular',
         sm: 'p-0',
         xs: 'p-0',
       },
@@ -146,10 +146,19 @@
         class: 'text-mystic fill-mystic hover:no-underline',
       },
       {
+        variant: ['fill', 'border', 'ghost', 'title'],
+        size: ['auto', 'md', 'sm', 'xs'],
+        class: 't-body-3-regular',
+      },
+      {
+        variant: ['fill', 'border', 'ghost', 'title'],
+        size: 'auto',
+        class: 'sm:t-body-2-regular',
+      },
+      {
         variant: ['plain', 'link'],
         size: 'auto',
-        class:
-          'p-0 h-auto sm:h-auto sm:p-0 [font-size:unset] [line-height:unset] sm:[font-size:unset] sm:[line-height:unset]',
+        class: 'p-0 h-auto sm:h-auto sm:p-0',
       },
       {
         children: false,
