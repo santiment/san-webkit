@@ -87,11 +87,10 @@ if (BROWSER) {
   onDeviceTypeChange(bootDeviceType)
 
   /**
-   * Phone and desktop devices (determined by viewport width on app boot) stay locked:
+   * Phone devices (determined by viewport width on app boot) stay locked:
    * phones don't switch to `DeviceType.Tablet` in landscape orientation, desktops don't switch on window resize.
    */
-  const isBootTypeLocked =
-    bootDeviceType === DeviceType.Desktop || bootDeviceType.includes(DeviceType.Phone)
+  const isBootTypeLocked = bootDeviceType.includes(DeviceType.Phone)
 
   if (!isBootTypeLocked) {
     const onBreakpointChange = () => onDeviceTypeChange(getViewportDeviceType(queries))
