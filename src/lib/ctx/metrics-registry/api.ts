@@ -44,7 +44,7 @@ export type TRegistryMetric = {
   node: string
   status: TMetricStatus
 
-  unit: string
+  unit?: string
   formatter: undefined | ((value: number) => string)
 
   meta: {
