@@ -52,10 +52,6 @@ const DEVICE_BREAKPOINTS: DeviceBreakpoint[] = [
   { breakpoint: 'md', device: DeviceType.Tablet },
 ]
 
-/**
- * Runtime flag to keep the phone devices (determined by viewport width on app boot) from switching to `DeviceType.Tablet` in landscape orientation.
- */
-let bootLockPhoneDevice: DeviceType | false
 const device = ss(getDeviceInfo(DeviceType.Desktop))
 
 const getViewportDeviceType = (queries: DeviceMediaQuery[]) =>
@@ -63,9 +59,6 @@ const getViewportDeviceType = (queries: DeviceMediaQuery[]) =>
 
 function onDeviceTypeChange(deviceType: DeviceType) {
   untrack(() => {
-    bootLockPhoneDevice ??= deviceType.includes(DeviceType.Phone) && deviceType
-    if (bootLockPhoneDevice) deviceType = bootLockPhoneDevice
-
     if (device.$.type === deviceType) return
 
     if (BROWSER) {
@@ -90,11 +83,20 @@ if (BROWSER) {
     }
   })
 
-  const onBreakpointChange = () => onDeviceTypeChange(getViewportDeviceType(queries))
+  const bootDeviceType = getViewportDeviceType(queries)
+  onDeviceTypeChange(bootDeviceType)
 
-  onBreakpointChange()
+  /**
+   * Phone and desktop devices (determined by viewport width on app boot) stay locked:
+   * phones don't switch to `DeviceType.Tablet` in landscape orientation, desktops don't switch on window resize.
+   */
+  const isBootTypeLocked =
+    bootDeviceType === DeviceType.Desktop || bootDeviceType.includes(DeviceType.Phone)
 
-  queries.forEach(({ media }) => media.addEventListener('change', onBreakpointChange))
+  if (!isBootTypeLocked) {
+    const onBreakpointChange = () => onDeviceTypeChange(getViewportDeviceType(queries))
+    queries.forEach(({ media }) => media.addEventListener('change', onBreakpointChange))
+  }
 }
 
 export const useDeviceCtx = createCtx('useDeviceCtx', (deviceType?: DeviceType) => {
