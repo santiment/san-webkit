@@ -62,7 +62,7 @@
 
       <Tooltip
         position="bottom"
-        class="z-10000 w-[360px] px-6 py-5 pt-4 text-rhino shadow-dropdown"
+        class="z-10000 w-[360px] px-6 py-5 pt-4 text-rhino shadow-dropdown select-all"
       >
         {#snippet children({ ref })}
           {#if sqlMsg}
@@ -99,7 +99,10 @@
   {/if}
 
   {#if !!metric.warnings.$?.length}
-    <Tooltip position="bottom" class="z-10000 w-[360px] px-6 py-5 pt-4 text-rhino shadow-dropdown">
+    <Tooltip
+      position="bottom"
+      class="z-10000 w-[360px] px-6 py-5 pt-4 text-rhino shadow-dropdown select-all"
+    >
       {#snippet children({ ref })}
         <Button
           {ref}
