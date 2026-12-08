@@ -37,7 +37,7 @@
   side="bottom"
   {align}
   contentProps={{ alignOffset: -24 }}
-  class={cn('rounded-md p-0 dark:bg-white', className)}
+  class={cn('rounded-md p-0', className)}
   closeDelay={closeTimeout}
   openOnHover
 >
