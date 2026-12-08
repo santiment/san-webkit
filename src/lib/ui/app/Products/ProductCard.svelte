@@ -33,7 +33,7 @@
 
 <a
   {href}
-  class="group relative flex w-(--card-width) rounded-md px-3 py-2 hover:bg-athens"
+  class="group relative flex w-(--card-width) rounded-md px-3 py-2 hover:bg-athens dark:hover:bg-porcelain"
   target="_blank"
   rel="noreferrer"
   data-type={`open_${id}`}
@@ -50,7 +50,7 @@
               '[--product-color-2:var(--accent-light-3)]',
               '[--product-color-3:var(--accent)]',
             ]
-          : 'bg-athens',
+          : 'bg-athens dark:bg-porcelain',
       )}
     >
       <Svg
