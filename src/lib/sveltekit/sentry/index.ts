@@ -13,6 +13,11 @@ init({
   dsn: process.env.SENTRY_DSN,
   release: process.env.VERSION,
   tracesSampleRate: 0,
+  ignoreErrors: [
+    'Failed to fetch', // Chrome/Edge
+    'Load failed', // Safari
+    'NetworkError', // Firefox
+  ],
 })
 
 setTags({
