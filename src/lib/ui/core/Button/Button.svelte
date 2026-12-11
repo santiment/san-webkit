@@ -27,6 +27,7 @@
       loading?: boolean
       dropdown?: boolean
       target?: HTMLAnchorAttributes['target']
+      rel?: HTMLAnchorAttributes['rel']
 
       action?: Action
       actionArgs?: any
