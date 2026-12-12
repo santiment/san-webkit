@@ -91,6 +91,17 @@
   </section>
 
   <section>
+    <h1 class="mb-2 text-2xl">Explanation</h1>
+    <p class="text-fiord">Tooltip on hover, text comes from the explanation prop</p>
+
+    <section class="mt-10 flex flex-wrap gap-4">
+      <Button variant="fill" explanation="Explanation for a text button">Text button</Button>
+      <Button variant="border" icon="info" explanation="Explanation for an icon button" />
+      <Button variant="ghost" icon="info" explanation="Ghost icon button" />
+    </section>
+  </section>
+
+  <section>
     <h1 class="mb-2 text-2xl">Custom Buttons Examples</h1>
     <p class="text-waterloo">These are the main buttons but customised with css</p>
 
