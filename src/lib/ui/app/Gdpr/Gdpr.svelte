@@ -7,8 +7,10 @@
   import { trackGdprAccept } from '$lib/analytics/events/onboarding.js'
   import { useCustomerCtx } from '$lib/ctx/customer/index.svelte.js'
   import ValidationError from '$ui/core/ValidationError/index.js'
+  import { saveBoolean } from '$lib/utils/localStorage/index.js'
 
   import { mutateGdpr, mutateChangeUsername } from './api.js'
+  import { TERMS_UPDATE_SEEN } from './TermsUpdateDialog.svelte'
   import Card from '../LoginForm/Card.svelte'
 
   type TProps = {
@@ -68,7 +70,10 @@
           privacyPolicyAccepted: isPrivacyAccepted,
           marketingAccepted: isMarketingAccepted,
         })
-          .then(() => customer.reload())
+          .then(() => {
+            saveBoolean(TERMS_UPDATE_SEEN, true)
+            return customer.reload()
+          })
           .then(() => {
             window.onGdprAccept?.()
             trackGdprAccept(true)
