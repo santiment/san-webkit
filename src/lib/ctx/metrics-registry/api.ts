@@ -12,7 +12,7 @@ import {
 
 export type TMetricKey = TNominal<string, 'TMetricKey'>
 
-export type TMetricUnit = '' | 'usd' | 'percent' | 'mvrv_percent'
+export type TMetricUnit = '' | 'usd' | 'percent' | 'fraction_percent' | 'mvrv_percent'
 
 type TMetricArgs = Partial<{
   selector: TMetricSelector

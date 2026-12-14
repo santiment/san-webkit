@@ -129,5 +129,8 @@ export function calculatePercentageChange(firstValue: number, lastValue: number)
   return sign + percent.toFixed(2) + '%'
 }
 
+export const fractionPercentFormatter = (value: number | undefined | null) =>
+  percentFormatter(value! * 100)
+
 export const mvrvRatioFormatter = (value: number | undefined | null) =>
   percentFormatter((value! - 1) * 100)

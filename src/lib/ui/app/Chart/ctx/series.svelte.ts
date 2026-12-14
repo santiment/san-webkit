@@ -28,6 +28,7 @@ import { ss, createCtx, type SS } from '$lib/utils/index.js'
 import {
   DEFAULT_FORMATTER,
   DEFAULT_Y_FORMATTER,
+  fractionPercentFormatter,
   mvrvRatioFormatter,
   percentFormatter,
   usdFormatter,
@@ -266,6 +267,9 @@ export function createSeries(
     } else if (unit === 'percent') {
       result.tooltipFormatter = percentFormatter
       result.scaleFormatter = percentFormatter
+    } else if (unit === 'fraction_percent') {
+      result.tooltipFormatter = fractionPercentFormatter
+      result.scaleFormatter = fractionPercentFormatter
     } else if (unit === 'mvrv_percent') {
       result.tooltipFormatter = mvrvRatioFormatter
       result.scaleFormatter = mvrvRatioFormatter
