@@ -1,0 +1,21 @@
+import type { UTCTimestamp } from '@santiment-network/chart-next';
+import { Timeseries } from './core.js';
+export declare const MathModifiers: {
+    shift: (timeseries: Timeseries, period: number) => Timeseries;
+    diff: (timeseries: Timeseries, period: number) => Timeseries;
+    percent_change: (timeseries: Timeseries, period: number) => Timeseries;
+    cumprod: (timeseries: Timeseries) => Timeseries;
+    cumsum: (timeseries: Timeseries) => Timeseries;
+    rolmax: (timeseries: Timeseries, period?: number) => Timeseries;
+    rolmin: (timeseries: Timeseries, period?: number) => Timeseries;
+    sum: (timeseries: Timeseries, period?: number) => Timeseries;
+    product: (timeseries: Timeseries, period?: number) => Timeseries;
+    count: (timeseries: Timeseries, period?: number) => Timeseries;
+    median: (timeseries: Timeseries, period: number) => Timeseries;
+    cummedian: (timeseries: Timeseries) => Timeseries;
+    cumstd: (timeseries: Timeseries) => Timeseries;
+    corr: (a: Timeseries, b: Timeseries, period: number) => Timeseries;
+    rank: (timeseries: Timeseries) => Timeseries;
+    scale: (timeseries: Timeseries) => Timeseries;
+    value_at: (timeseries: Timeseries, startTimestamp?: UTCTimestamp) => number;
+};
