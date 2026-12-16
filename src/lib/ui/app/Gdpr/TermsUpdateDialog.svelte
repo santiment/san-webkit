@@ -47,7 +47,7 @@
 
     <p>
       We also emailed you the details. Questions? Reply to that email or write to
-      <a class={LINK_CLASS} href="mailto:info@santiment.net">info@santiment.net</a>.
+      <a class={LINK_CLASS} href="mailto:support@santiment.net">support@santiment.net</a>.
     </p>
 
     <Button variant="fill" class="self-start" onclick={close}>Got it</Button>
