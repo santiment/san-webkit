@@ -2,7 +2,7 @@
   import Component from './TermsUpdateDialog.svelte'
 
   export const TERMS_UPDATE_SEEN = 'TERMS_UPDATE_2026_12_SEEN'
-  const EFFECTIVE_DATE = 'December 16, 2026'
+  const EFFECTIVE_DATE = 'December 23, 2026'
   const LINK_CLASS = 'text-green hover:text-green-hover'
 
   export const showTermsUpdateDialog$ = () => dialogs$.new(Component)
