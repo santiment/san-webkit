@@ -5,7 +5,7 @@ ARG GQL_SERVER_URL
 ARG GIT_HEAD
 
 RUN apk add git
-RUN npm install -g pnpm@8
+RUN npm install -g pnpm@12.30.1
 
 WORKDIR /app
 
