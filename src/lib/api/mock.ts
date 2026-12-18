@@ -2,6 +2,7 @@ import { parse, Kind, type SelectionNode } from 'graphql'
 import { startWith, Subject } from 'rxjs'
 
 import { Query, RxQuery, type TGqlSchema } from './executor.js'
+import { ApiMockHook } from './index.js'
 
 type TMockConfig = { mock: () => any }
 export const ApiMock = {
@@ -91,3 +92,5 @@ function mapAlises(data: Record<string, any>, query: SelectionNode) {
     return mapAlises(value, query)
   })
 }
+
+ApiMockHook.executor = MockExecutor

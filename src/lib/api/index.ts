@@ -1,11 +1,13 @@
 import type { Observable } from 'rxjs'
+import type { MockExecutor } from './mock.js'
 
 import { BROWSER } from 'esm-env'
 
 import { Query, RxQuery, type TGqlSchema } from './executor.js'
-import { MockExecutor } from './mock.js'
 import { ApiCache } from './cache.js'
 import { log } from './log.js'
+
+export const ApiMockHook: { executor?: typeof MockExecutor } = {}
 
 type TQueryExecutor = typeof RxQuery | typeof Query
 
@@ -89,7 +91,7 @@ export function ApiQuery<Data, SchemaCreator extends TGqlSchemaCreator>(
       const schema = schemaCreator(...args)
 
       if (process.env.NODE_ENV !== 'production') {
-        const mocked = MockExecutor(executor, schema, { map: mapData })
+        const mocked = ApiMockHook.executor?.(executor, schema, { map: mapData })
 
         if (mocked !== undefined) {
           if (process.env.IS_LOGGING_ENABLED) log({ schema, mocked, executor })
