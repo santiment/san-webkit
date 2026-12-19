@@ -169,12 +169,12 @@
     }
 
     .expl-tooltip:hover::before {
+      @apply bg-fiord-day text-white-day;
+
       position: absolute;
       content: attr(aria-label);
       font-size: 12px;
       line-height: 16px;
-      background: #505573;
-      color: #fff;
       border-radius: 4px;
       padding: 5px 12px;
       width: var(--expl-width, auto);
